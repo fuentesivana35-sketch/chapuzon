@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>chapuzón · baño, veterinaria y tienda</title>
+<meta name="description" content="Pet shop ficticia: baño y estética, veterinaria y tienda. Sitio de demostración por Brilla Studio.">
+<meta name="theme-color" content="#2456f0">
+<link rel="icon" href="./simbolo.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+<header class="barra">
+  <a href="#gota" class="barra__logo" aria-label="chapuzón, inicio"><span data-arte="logo"></span></a>
+  <button class="barra__menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu" aria-label="Principal">
+    <a href="#banalo">Baño</a><a href="#consultorio">Veterinaria</a><a href="#tienda">Tienda</a><a href="#pandilla">La pandilla</a>
+    <button class="sonido" type="button" aria-pressed="false">Sonido: no</button>
+  </nav>
+  <a href="#tapon" class="boton barra__agenda">Agenda</a>
+</header>
+
+<main id="contenido">
+
+<section id="gota" aria-label="Portada">
+  <div class="gota__fondo"></div>
+  <h1 class="solo-lector">chapuzón: baño, veterinaria y tienda</h1>
+  <div class="gota__logo" data-arte="logo" data-titulo="chapuzón"></div>
+  <div class="gota__texto">
+    <p class="gota__titulo"><span>cuidar</span> <span>también</span> <span>salpica</span></p>
+    <a href="#tapon" class="boton">agenda</a>
+  </div>
+  <div class="gota__pandilla">
+    <div class="gota__pelon" data-pj="pelon" data-titulo="Pelón"></div>
+    <div class="gota__patito" data-pj="patito"></div>
+    <div class="gota__espuma" data-pj="espuma" data-titulo="Espuma"></div>
+  </div>
+  <div class="gota__piso" aria-hidden="true"><p>baja, que el agua está rica</p></div>
+</section>
+
+<section id="agua" class="alta" aria-labelledby="t-agua">
+  <div class="marco">
+    <div class="agua__cosas" aria-hidden="true"></div>
+    <div class="agua__contenido">
+      <h2 id="t-agua">aquí nadie sale seco</h2>
+      <ul class="puertas">
+        <li><h3>baño</h3><p>Baño, secado y cepillado según el peso.</p><a href="#banalo">Báñalo tú</a></li>
+        <li><h3>veterinaria</h3><p>Te explicamos qué tiene, qué sigue y cuánto cuesta.</p><a href="#consultorio">Ver servicios</a></li>
+        <li><h3>tienda</h3><p>Higiene, comida, paseo, juguetes y gatos.</p><a href="#tienda">Pasar a la tienda</a></li>
+      </ul>
+    </div>
+    <div class="agua__niloca" data-pj="niloca" data-titulo="Niloca, molesta porque sube el agua"></div>
+  </div>
+</section>
+
+<section id="banalo" class="seccion" aria-labelledby="t-banalo">
+  <div class="marea" aria-hidden="true"></div>
+  <header class="cabeza"><h2 id="t-banalo">báñalo tú</h2><p>Elige, talla y deja que te salpique. Precios ficticios en pesos mexicanos.</p></header>
+  <div class="tina">
+    <form class="tina__opciones" onsubmit="return false" data-seco>
+      <fieldset><legend>tamaño</legend><div id="op-tam" class="fichas fichas--2"></div></fieldset>
+      <fieldset><legend>tipo de baño</legend><div id="op-bano" class="fichas fichas--2"></div></fieldset>
+      <fieldset><legend>extras</legend><div id="op-extra" class="fichas fichas--2"></div></fieldset>
+      <p class="nota">Los gatos pagan tarifa de chico y reciben el doble de paciencia.</p>
+    </form>
+    <div class="tina__juego">
+      <ol class="pasos" aria-label="Pasos del baño"><li>mojar</li><li>tallar</li><li>enjuagar</li><li>sacudir</li></ol>
+      <div class="tina__zona">
+        <p class="tina__nombre"></p>
+        <p class="tina__total" aria-hidden="true"></p>
+        <div class="tina__perro"></div>
+        <div class="tina__mueble" data-arte="tina"></div>
+        <div class="tina__fx" aria-hidden="true"></div>
+      </div>
+      <p class="tina__ayuda"></p>
+      <div class="medidor" role="progressbar" aria-label="Avance del paso" aria-valuemin="0" aria-valuemax="100"><div class="medidor__pista"><div class="medidor__barra"></div></div><span class="medidor__num"></span></div>
+      <div class="tina__botones" data-seco>
+        <button type="button" class="boton boton--azul tina__accion">mojar</button>
+        <button type="button" class="boton boton--linea tina__saltar">saltar</button>
+      </div>
+      <p class="solo-lector tina__aviso" aria-live="polite"></p>
+    </div>
+    <aside class="ticket" aria-label="Tu ticket" data-seco>
+      <h3>tu ticket</h3>
+      <ul class="ticket__filas"></ul>
+      <p class="ticket__suma">Total <output class="ticket__total" aria-live="polite"></output></p>
+      <button type="button" class="boton ticket__cta">agenda este baño</button>
+    </aside>
+  </div>
+</section>
+
+<section id="salchicha" class="alta" aria-labelledby="t-lomo">
+  <div class="marea" aria-hidden="true"></div>
+  <div class="marco lomo">
+    <header class="lomo__titulo"><h2 id="t-lomo">un lomo muy largo</h2><p>Todos los baños, extras y el club. Sigue bajando.</p></header>
+    <div class="lomo__pista">
+      <div class="remojo__cola" aria-hidden="true"></div>
+      <div class="lomo__cuerpo">
+        <div class="lomo__tarjetas"></div>
+        <div class="lomo__espinazo" aria-hidden="true"><div class="lomo__espuma"></div><div class="remojo__patito"></div></div>
+      </div>
+      <div class="remojo__cabeza" role="img" aria-label="Remojo, el salchicha"></div>
+    </div>
+  </div>
+</section>
+
+<section id="consultorio" class="seccion" aria-labelledby="t-vet">
+  <div class="marea" aria-hidden="true"></div>
+  <header class="cabeza"><h2 id="t-vet">consultorio</h2><p>Te explicamos qué tiene, qué sigue y cuánto cuesta antes de empezar.</p></header>
+  <div class="consulta">
+    <div class="radar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><div class="radar__antena" data-pj="antena" data-titulo="Antena, con su cono"></div></div>
+    <ul class="senales"></ul>
+    <div class="ficha-vet" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="tienda" class="seccion" aria-labelledby="t-tienda">
+  <div class="marea" aria-hidden="true"></div>
+  <header class="cabeza"><h2 id="t-tienda">la tienda</h2><p>Vendemos lo que le daríamos al nuestro.</p></header>
+  <div class="tienda__barra">
+    <div class="filtros" role="group" aria-label="Filtrar por categoría"></div>
+    <button type="button" class="ver-todo boton boton--linea" aria-pressed="false">ver todo en cuadrícula</button>
+  </div>
+  <div class="vitrina" tabindex="0" role="group" aria-label="Productos, usa las flechas">
+    <button type="button" class="flecha flecha--ant" aria-label="Producto anterior">‹</button>
+    <div class="vitrina__producto"></div>
+    <button type="button" class="flecha flecha--sig" aria-label="Producto siguiente">›</button>
+    <div class="vitrina__datos">
+      <p class="vitrina__cuenta"></p>
+      <h3 class="vitrina__nombre"></h3>
+      <p class="vitrina__nota"></p>
+      <p class="vitrina__precio"></p>
+      <button type="button" class="boton boton--azul vitrina__agregar">al carrito</button>
+    </div>
+    <div class="vitrina__ola" aria-hidden="true"></div>
+  </div>
+  <ul class="rejilla" hidden></ul>
+  <div class="mostrador">
+    <div class="tienda__cachetes"></div>
+    <button type="button" class="boton carrito-boton">ver carrito (<b>0</b>)</button>
+  </div>
+  <p class="solo-lector tienda__aviso" aria-live="polite"></p>
+  <dialog id="carrito" aria-labelledby="t-carrito" data-lenis-prevent>
+    <button type="button" class="carrito__cerrar" aria-label="Cerrar carrito">×</button>
+    <h3 id="t-carrito">tu carrito</h3>
+    <ul></ul>
+    <p class="carrito__suma">Total <b class="carrito__total"></b></p>
+    <button type="button" class="boton boton--azul carrito__pedir">hacer pedido (simulación)</button>
+    <p class="carrito__ok" role="status"></p>
+  </dialog>
+</section>
+
+<section id="pandilla" class="seccion" aria-labelledby="t-pandilla">
+  <div class="marea" aria-hidden="true"></div>
+  <header class="cabeza"><h2 id="t-pandilla">la pandilla</h2><p>Seis formas de llegar al mostrador. Tócalos.</p></header>
+  <ul class="fila">
+    <li><button type="button" class="miembro" data-quien="espuma"><span class="globo" role="status"></span><span data-pj="espuma"></span><b>espuma</b><small>Baño y estética</small></button></li>
+    <li><button type="button" class="miembro" data-quien="remojo"><span class="globo" role="status"></span><span data-pj="remojo"></span><b>remojo</b><small>Hidratación y tratamientos</small></button></li>
+    <li><button type="button" class="miembro" data-quien="pelon"><span class="globo" role="status"></span><span data-pj="pelon"></span><b>pelón</b><small>Piel sensible</small></button></li>
+    <li><button type="button" class="miembro" data-quien="niloca"><span class="globo" role="status"></span><span data-pj="niloca"></span><b>niloca</b><small>Gatos y opiniones</small></button></li>
+    <li><button type="button" class="miembro" data-quien="antena"><span class="globo" role="status"></span><span data-pj="antena"></span><b>antena</b><small>Veterinaria</small></button></li>
+    <li><button type="button" class="miembro" data-quien="cachetes"><span class="globo" role="status"></span><span data-pj="cachetes"></span><b>cachetes</b><small>Tienda</small></button></li>
+  </ul>
+</section>
+
+<section id="tapon" aria-labelledby="t-cita">
+  <div class="marea" aria-hidden="true"></div>
+  <div class="cierre">
+    <div class="cierre__flota" aria-hidden="true"></div>
+    <div class="cita">
+      <h2 id="t-cita">agenda tu chapuzón</h2>
+      <p class="cita__demo">Es una demostración: no se envía ni se guarda ningún dato.</p>
+      <form id="cita">
+        <p class="cita__bano" hidden></p>
+        <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
+        <label>Tu WhatsApp<input name="whatsapp" type="tel" inputmode="tel" required pattern="[0-9 +\(\)\-]{10,18}" title="10 dígitos o más" autocomplete="tel"></label>
+        <label>Nombre de tu mascota<input name="mascota" required></label>
+        <label>Servicio<select name="servicio" required></select></label>
+        <label>Día<input name="dia" type="date" required></label>
+        <label>Hora<select name="hora" required></select></label>
+        <button type="submit" class="boton boton--azul">agendar</button>
+      </form>
+      <div class="cita__listo" tabindex="-1" hidden><h3></h3><p>Esto es una demostración: no apartamos nada ni guardamos tus datos. Te esperamos.</p></div>
+      <p class="cita__antes">Trae el carnet de vacunas. Si tu mascota se pone nerviosa o tuvo una cirugía, avísanos al agendar. Cambios de cita sin costo hasta 4 horas antes.</p>
+    </div>
+    <div class="desague">
+      <div class="pata"></div>
+      <div class="tapa"></div>
+      <button type="button" class="boton boton--linea cierre__tapon">quitar el tapón</button>
+    </div>
+    <div class="porfin"><p>por fin.</p><div data-pj="niloca" data-titulo="Niloca, por fin seca"></div></div>
+  </div>
+  <footer>
+    <span data-arte="logo" data-titulo="chapuzón" class="pie__logo"></span>
+    <p><b>Horario</b><br>Lun a sáb, 10 a 19 h.<br>Domingo, 10 a 14 h.</p>
+    <p>Marca ficticia. Sitio de demostración por Brilla Studio</p>
+  </footer>
+</section>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
