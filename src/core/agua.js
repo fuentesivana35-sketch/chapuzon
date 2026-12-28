@@ -39,7 +39,7 @@ void main(){
 export function crearAgua(host, { nivel = 0, ondasCursor = false } = {}) {
   const estado = { nivel, giro: 0 }
   const canvas = el('canvas', 'agua'); canvas.setAttribute('aria-hidden', 'true'); host.prepend(canvas)
-  const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false })
+  const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false, failIfMajorPerformanceCaveat: true })
   if (!gl) return aguaSVG(host, canvas, estado)
   const sh = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return s }
   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr)

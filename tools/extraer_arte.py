@@ -136,6 +136,7 @@ for p in range(6, 11):
             prods.append(g); i = j
         else:
             i += 1
-A['productos'] = prods
+cab = '// Generado por tools/extraer_arte.py desde el catálogo. No editar a mano.\nexport default '
+open('src/art/productos.js', 'w', encoding='utf-8').write(cab + json.dumps(prods, ensure_ascii=False) + '\n')
 print('productos', len(prods), 'iconos', len(A['iconosExtra']), len(A['iconosVet']))
 open('src/art/art.js', 'w', encoding='utf-8').write('// Generado por tools/extraer_arte.py desde el catálogo. No editar a mano.\nexport default ' + json.dumps(A, ensure_ascii=False) + '\n')

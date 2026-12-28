@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#2456f0">
 <link rel="icon" href="./simbolo.svg" type="image/svg+xml">
 </head>
-<body>
+<body class="mojado">
 <a class="salto" href="#contenido">Ir al contenido</a>
 <header class="barra">
   <a href="#gota" class="barra__logo" aria-label="chapuzón, inicio"><span data-arte="logo"></span></a>
@@ -22,8 +22,8 @@
 
 <main id="contenido">
 
-<section id="gota" aria-label="Portada">
-  <div class="gota__fondo"></div>
+<section id="gota" class="mojada" aria-label="Portada">
+  <div class="gota__fondo"><div class="gota__marea" aria-hidden="true"></div></div>
   <h1 class="solo-lector">chapuzón: baño, veterinaria y tienda</h1>
   <div class="gota__logo" data-arte="logo" data-titulo="chapuzón"></div>
   <div class="gota__texto">
@@ -197,6 +197,6 @@
   </footer>
 </section>
 </main>
-<script type="module" src="./src/main.js"></script>
+<script type="module" src="./src/boot.js"></script>
 </body>
 </html>

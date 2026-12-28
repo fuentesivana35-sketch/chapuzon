@@ -1,6 +1,7 @@
 // Un producto gigante a la vez, cuadrícula, filtros y carrito que cae al agua
 import { $, $$, el, reducido, limitar } from '../core/util.js'
-import { ARTE, svg, personaje } from '../core/art.js'
+import PRODUCTOS_ARTE from '../art/productos.js'
+import { svg, personaje } from '../core/art.js'
 import { gsap, chapuzon, sacudida } from '../core/motion.js'
 import { salpicar } from '../core/fx.js'
 import { plop } from '../core/sonido.js'
@@ -11,7 +12,7 @@ export function tienda() {
   const foto = $('.vitrina__producto', sec), cachetes = $('.tienda__cachetes', sec)
   const carrito = new Map()
   let lista = PRODUCTOS, i = 0, enRejilla = false, cambiando = false
-  const arte = p => ARTE.productos[p.i]
+  const arte = p => PRODUCTOS_ARTE[p.i]
 
   function pintar() {
     const p = lista[i]

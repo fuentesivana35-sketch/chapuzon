@@ -1,3 +1,7 @@
+@font-face{font-family:'Bagel Fat One';font-style:normal;font-weight:400;font-display:swap;src:url(./fonts/bagel-fat-one-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(./fonts/figtree-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:700;font-display:swap;src:url(./fonts/figtree-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Gochi Hand';font-style:normal;font-weight:400;font-display:swap;src:url(./fonts/gochi-hand-latin-400-normal.woff2) format('woff2')}
 :root{
   --azul:#2456f0; --rosa:#ff9ec6; --amarillo:#ffd23f; --rojo:#f2452d; --tinta:#1c1720;
   --celeste:#8dc2ff; --bruma:#ddebff; --blanco:#fff;
@@ -7,6 +11,8 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
+/* lo de abajo no se maqueta hasta que la persona se mueve */
+html:not(.vivo) main>section+section{content-visibility:auto;contain-intrinsic-size:auto 100svh}
 body{font:400 18px/1.5 var(--texto);color:var(--tinta);background:var(--blanco);overflow-x:clip}
 h1,h2,h3{font-weight:400;font-family:var(--titulo);text-transform:none}
 h2{font-size:clamp(44px,6vw,84px);line-height:.95}
@@ -350,6 +356,25 @@ footer{background:var(--blanco);text-align:center;padding:36px 16px 44px;display
 .pie__logo .p-orejaL path,.pie__logo .p-orejaR path{fill:var(--rojo)}
 .pie__logo .p-gota path{fill:var(--celeste)}
 
+
+/* entrada de la portada: solo CSS, el estado base es el final */
+.gota__marea{position:absolute;inset:0;background:linear-gradient(var(--azul) 15%,#1d44cc);animation:marea .45s cubic-bezier(.42,0,1,1) .3s backwards}
+.gota__marea::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:40px;margin-bottom:-1px;background:var(--azul);-webkit-mask:var(--espuma) repeat-x bottom/140px 40px;mask:var(--espuma) repeat-x bottom/140px 40px}
+@keyframes marea{from{transform:translateY(calc(100% + 40px))}}
+/* la gota: cae de la tilde a la u. Solo se mueve una capa, sin repintar el dibujo */
+.gota__logo::after{content:'';position:absolute;left:61%;top:22%;width:4%;aspect-ratio:3/4;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:var(--celeste);opacity:0;animation:cae .36s cubic-bezier(.42,0,1,1) backwards}
+@keyframes cae{0%{opacity:1;transform:translate(500%,-190%)}35%{opacity:1;transform:translate(430%,-290%)}99%{opacity:1;transform:none}100%{opacity:0}}
+.gota__pelon,.gota__espuma,.gota__piso{animation:sale .5s cubic-bezier(.34,1.56,.64,1) .45s backwards}
+.gota__espuma{animation-delay:.52s}
+@keyframes sale{from{transform:translateY(130%)}}
+.gota__titulo span{animation:baja .5s cubic-bezier(.34,1.56,.64,1) .55s backwards}
+.gota__titulo span:nth-child(2){animation-delay:.6s}
+.gota__titulo span:nth-child(3){animation-delay:.65s}
+@keyframes baja{from{transform:translateY(-40px)}}
+.chispa{position:fixed;z-index:55;width:10px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--celeste);pointer-events:none;animation:chispa .6s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes chispa{to{translate:var(--x) var(--y);opacity:0}}
+/* los personajes cobran vida con la primera interacción */
+html:not(.vivo) .pj>svg,html:not(.vivo) .pj svg *,html:not(.vivo) .radar i{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:0s!important}
 }
