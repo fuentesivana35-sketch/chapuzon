@@ -42,7 +42,7 @@ addEventListener('scroll', () => barra.classList.toggle('solida', scrollY > inne
 
 // salpicadura de la portada: unas gotas en CSS donde cae la tilde
 const u = $('.gota__logo .p-orejaL')
-if (!reducido && u) setTimeout(() => {
+if (!reducido && u && innerWidth > 860) setTimeout(() => {
   if (scrollY > 0) return
   const r = u.getBoundingClientRect()
   for (let i = 0; i < 14; i++) {

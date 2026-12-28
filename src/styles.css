@@ -66,7 +66,7 @@ canvas.agua,.agua--svg{position:absolute;inset:0;width:100%;height:100%;pointer-
 canvas.fx{position:fixed;inset:0;z-index:55;pointer-events:none}
 
 /* personajes con vida */
-.pj svg{width:100%;height:auto}
+.pj svg,.pj img{display:block;width:100%;height:auto}
 .pj>svg{transform-origin:50% 100%;animation:respira 3.6s ease-in-out var(--desfase,0s) infinite}
 .pj .p-ojos{transform-box:fill-box;transform-origin:50% 50%;animation:parpadea 4.6s var(--desfase,0s) infinite;transition:translate .12s}
 .pj .p-orejaL,.pj .p-orejaR,.pj .p-oreja{transform-box:fill-box;transform-origin:50% 12%;animation:oreja 5.4s var(--desfase,0s) infinite}
@@ -97,7 +97,7 @@ canvas.fx{position:fixed;inset:0;z-index:55;pointer-events:none}
 .gota__pelon{left:4%}
 .gota__espuma{right:4%}
 .gota__pandilla>.gota__patito{width:min(17vw,11svh,104px);left:42%;bottom:100px;animation:flota 4s ease-in-out infinite;z-index:6}
-.gota__piso{position:absolute;inset:auto 0 0;height:128px;z-index:5;background:var(--espuma) repeat-x left top/240px 70px;display:flex;align-items:flex-end;justify-content:center}
+.gota__piso{position:absolute;inset:auto 0 0;height:128px;z-index:5;background:url(data:image/webp;base64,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) repeat-x left top/240px 70px;display:flex;align-items:flex-end;justify-content:center}
 .gota__piso::after{content:'';position:absolute;inset:auto 0 0;height:62px;background:var(--blanco)}
 .gota__piso p{position:relative;z-index:1;font:400 26px/1.1 var(--mano);color:var(--azul);padding-bottom:18px}
 @media (min-width:900px){
@@ -373,8 +373,13 @@ footer{background:var(--blanco);text-align:center;padding:36px 16px 44px;display
 @keyframes baja{from{transform:translateY(-40px)}}
 .chispa{position:fixed;z-index:55;width:10px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--celeste);pointer-events:none;animation:chispa .6s cubic-bezier(.2,.6,.4,1) forwards}
 @keyframes chispa{to{translate:var(--x) var(--y);opacity:0}}
+/* en celular la portada llega lista: sin entrada que repintar */
+@media (max-width:860px){
+  .gota__marea::before,.gota__logo::after{display:none}
+  .gota__marea,.gota__logo::after,.gota__pelon,.gota__espuma,.gota__piso,.gota__titulo span{animation:none!important}
+}
 /* los personajes cobran vida con la primera interacción */
-html:not(.vivo) .pj>svg,html:not(.vivo) .pj svg *,html:not(.vivo) .radar i{animation-play-state:paused!important}
+html:not(.vivo) .pj>svg,html:not(.vivo) .pj svg *,html:not(.vivo) .gota__patito,html:not(.vivo) .radar i{animation:none!important}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:0s!important}
 }

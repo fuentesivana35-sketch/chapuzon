@@ -4,3 +4,4 @@ capturas/
 *.log
 .env*
 *.pdf
+public/arte/

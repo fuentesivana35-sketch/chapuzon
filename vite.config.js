@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { transform } from 'lightningcss'
 import ARTE from './src/art/art.js'
 
@@ -15,10 +15,18 @@ function portada() {
     let attrs = antes + despues
     const titulo = /data-titulo="([^"]*)"/.exec(attrs)?.[1] || ''
     if (tipo === 'pj') attrs = attrs.replace(/class="([^"]*)"/, `class="$1 pj pj--${nombre}" style="--desfase:-${(n * 1.3 % 5).toFixed(2)}s"`)
-    return `<${tag}${attrs}>${svg(nombre, titulo)}</${tag}>`
+    if (tipo !== 'pj') return `<${tag}${attrs}>${svg(nombre, titulo)}</${tag}>`
+    // los personajes llegan como imagen; app.js los cambia por el SVG animable (data-pj se conserva)
+    const [, , w, h] = ARTE[nombre].vb
+    return `<${tag}${attrs} data-pj="${nombre}"><img src="./arte/${nombre}.svg" width="${Math.round(w)}" height="${Math.round(h)}" alt="${titulo}"></${tag}>`
   })
   return {
     name: 'portada',
+    buildStart() {
+      mkdirSync('public/arte', { recursive: true })
+      for (const [, nombre] of readFileSync('index.html', 'utf8').matchAll(/data-pj="(\w+)"/g))
+        writeFileSync(`public/arte/${nombre}.svg`, svg(nombre, '').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))
+    },
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
